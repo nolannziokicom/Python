@@ -1,7 +1,7 @@
 import pygame
 import random
 
-Screen_width, Screen_height = 500, 500
+Screen_width, Screen_height = 500 , 500
 movementspeed=8
 font_size=80
 
@@ -29,7 +29,7 @@ class Sprite (pygame.sprite.Sprite):
 
         self.rect.y=max(min(self.rect.y + y_change,Screen_height-self.rect.height),0)
         
-screen=pygame.display.set_mode(Screen_width,Screen_height)
+screen=pygame.display.set_mode((Screen_width,Screen_height))
 pygame.display.set_caption("Sprite collision")
 all_sprites=pygame.sprite.Group()
 
@@ -62,6 +62,25 @@ while running:
 
         Sprite1.move(x_change,y_change)
 
+        if Sprite1.rect.colliderect(Sprite2.rect):
+            all_sprites.remove(Sprite2)
+            won=True
+
+
+    screen.blit(image,(0,0))
+    all_sprites.draw(screen)
+
+
+    if won:
+        win_text=font.render("You win!", True, pygame.Color('darkblue'))
+        screen.blit(win_text,((Screen_width-win_text.get_width()
+                               )) // 2
+          ( Screen_height-win_text.get_height()) // 2)
+
+        pygame.display.flip()
+        clock.tick(60)
+
+pygame.quit()
         
 
 
