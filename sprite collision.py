@@ -16,11 +16,11 @@ class Sprite (pygame.sprite.Sprite):
 
         super().__init__()
 
-        self.image=pygame.surface((width,height))
+        self.image=pygame.Surface([width,height])
 
         self.image.fill(pygame.Color('lightgreen'))
 
-        pygame.draw.rect(self.image,color,pygame.Rect(0,0),width,height)
+        pygame.draw.rect(self.image,color,pygame.Rect(0,0,width,height))
 
         self.rect = self.image.get_rect()
 
@@ -30,7 +30,9 @@ class Sprite (pygame.sprite.Sprite):
         self.rect.y=max(min(self.rect.y + y_change,Screen_height-self.rect.height),0)
         
 screen=pygame.display.set_mode((Screen_width,Screen_height))
+
 pygame.display.set_caption("Sprite collision")
+
 all_sprites=pygame.sprite.Group()
 
 Sprite1=Sprite(pygame.Color('white'),30,30)
@@ -51,14 +53,14 @@ clock=pygame.time.Clock()
 
 while running:
     for event in pygame.event.get():
-        if event.type == pygame.QUIT():
+        if event.type == pygame.QUIT:
             running= False
 
     if not won:
         keys=pygame.key.get_pressed()
-        x_change=(keys[pygame.K_RIGHT]- keys[pygame.K_LEFT]* movementspeed)
+        x_change=(keys[pygame.K_RIGHT]- keys[pygame.K_LEFT])*movementspeed
 
-        y_change = (keys[pygame.K_DOWN]- keys[pygame.K_UP]* movementspeed)
+        y_change = (keys[pygame.K_DOWN]- keys[pygame.K_UP])*movementspeed
 
         Sprite1.move(x_change,y_change)
 
@@ -73,12 +75,11 @@ while running:
 
     if won:
         win_text=font.render("You win!", True, pygame.Color('darkblue'))
-        screen.blit(win_text,((Screen_width-win_text.get_width()
-                               )) // 2
-          ( Screen_height-win_text.get_height()) // 2)
 
-        pygame.display.flip()
-        clock.tick(60)
+        screen.blit(win_text,((Screen_width-win_text.get_width()) // 2,( Screen_height-win_text.get_height()) // 2) )
+
+    pygame.display.flip()
+    clock.tick(100)
 
 pygame.quit()
         
@@ -86,31 +87,3 @@ pygame.quit()
 
 
 
-# 14) Start the main game loop `while running`:
-
-# 15) Handle events:
-#     a) If the user closes the window (`pygame.QUIT`), stop the loop.
-#     b) If the user presses the 'X' key, stop the loop.
-
-# 16) If the game is not won yet (`if not won`):
-#     a) Detect arrow key presses using `pygame.key.get_pressed()`.
-#     b) Calculate `x_change` and `y_change` based on key presses and speed.
-#     c) Move `sprite1` using `sprite1.move(x_change, y_change)`.
-
-# 17) Check collision between `sprite1` and `sprite2` using `colliderect()`:
-#     a) If they collide, remove `sprite2` from the sprite group.
-#     b) Set `won = True`.
-
-# 18) Draw everything:
-#     a) Draw the background image using `screen.blit(background_image, (0, 0))`.
-#     b) Draw all sprites using `all_sprites.draw(screen)`.
-
-# 19) If the player has won:
-#     a) Render the text "You win!" using the font.
-#     b) Display the text at the center of the screen using `blit`.
-
-# 20) Update the screen using `pygame.display.flip()`.
-
-# 21) Limit the frame rate to 90 FPS using `clock.tick(90)`.
-
-# 22) When the game loop ends, close pygame using `pygame.quit()`.
