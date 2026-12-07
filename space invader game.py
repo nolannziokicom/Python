@@ -90,11 +90,11 @@ bulletstate="ready"
 
 
 score_value=0
-font=pygame.font.Font("freesansbold.tff",34)
+font=pygame.font.Font(None, 36)
 textX=10
 textY=10
 
-over_font=pygame.font.Font("freesansbold.tff",44)
+over_font=pygame.font.Font(None,44)
 
 def show_score(x,y):
     score=font.render("Score: " + str(score_value), True,(0,0,125))
@@ -113,7 +113,7 @@ def enemy(x,y,i):
 
 def firebullet(x,y):
     global bullet_state
-    bullet_state="shoot"
+    bullet_state="fire"
     screen.blit(bulletimg,(x+16,y+10))
 
 def iscollision(enemyX,enemyY,bulletX,bulletY):
@@ -125,7 +125,7 @@ running=True
 
 while running:
     screen.fill((0,0,0))
-    screen.blit(background(0,0))
+    screen.blit(background,(0,0))
 
     for event in pygame.event.get():
         if event.type ==pygame.QUIT:
@@ -158,14 +158,14 @@ while running:
 
         if enemyX[i] <= 0 or enemyX[i] >= Screen_width-enemy_width:
             enemyX_change *= -1
-            enemyY[i]+= enemyY_change
+            enemyY[i] += enemyY_change[i]
 
 
 
-        if iscollision(enemyX[i], bulletx,bulletY):
-            score_value ==1
+        if iscollision(enemyX[i],enemyY[i],bulletx,bulletY):
+            score_value += 1
             bulletY=player_start_y
-            bullet_state="ready"
+            bulletstate="ready"
 
             enemyX[i]=random.randint(0,Screen_width-enemy_width)
             enemyY[i]=random.randint(enemy_start_y_min,enemy_start_y_max)
@@ -176,8 +176,8 @@ while running:
 
     if bulletY <= 0:
         bulletY=player_start_y
-        bullet_state="ready"
-    elif bullet_state=="shoot":
+        bulletstate="ready"
+    elif bulletstate=="fire":
         firebullet(bulletx,bulletY)
         bulletY-= bulletY_change
 
