@@ -64,7 +64,7 @@ for i in range(num_of_enemies):
 
 
 
-    img = pygame.image.load("enemy-clean.png")
+    img = pygame.image.load("fireee.jpg")
 
     img = pygame.transform.scale(img, (enemy_width, enemy_height)) 
 
@@ -90,11 +90,11 @@ bulletstate="ready"
 
 
 score_value=0
-font=pygame.font.Font("Comic sans MS",34)
+font=pygame.font.Font("freesansbold.tff",34)
 textX=10
 textY=10
 
-over_font=pygame.font.Font("freesanbold.tff",44)
+over_font=pygame.font.Font("freesansbold.tff",44)
 
 def show_score(x,y):
     score=font.render("Score: " + str(score_value), True,(0,0,125))
@@ -115,6 +115,80 @@ def firebullet(x,y):
     global bullet_state
     bullet_state="shoot"
     screen.blit(bulletimg,(x+16,y+10))
+
+def iscollision(enemyX,enemyY,bulletX,bulletY):
+    distance=math.sqrt((enemyX-bulletX)**2 + (enemyY-bulletY)** 2)
+    return distance < collision_distance
+
+
+running=True
+
+while running:
+    screen.fill((0,0,0))
+    screen.blit(background(0,0))
+
+    for event in pygame.event.get():
+        if event.type ==pygame.QUIT:
+            running=False
+        if event.type ==pygame.KEYDOWN:
+            if event.key == pygame.K_LEFT:
+                playerX_change=-5
+            if event.key == pygame.K_RIGHT:
+                playerX_change= 5
+
+            if event.key == pygame.K_SPACE and bullet_state=='ready':
+                bulletx=playerX
+                bulletY=player_start_y
+                firebullet(bulletx,bulletY)
+
+        if event.type == pygame.KEYUP and event.key in [pygame.K_LEFT,pygame.K_RIGHT]:
+            playerX_change=0
+
+    playerX += playerX_change
+
+    playerX= max (0,min(playerX,Screen_width - player_width))
+
+    for i in range(num_of_enemies):
+        if enemyY[i] > 340:
+            for j in range(num_of_enemies):
+                enemyY[j]=2000
+            game_over_text()
+            break
+        enemyX[i] += enemyX_change[i]
+
+        if enemyX[i] <= 0 or enemyX[i] >= Screen_width-enemy_width:
+            enemyX_change *= -1
+            enemyY[i]+= enemyY_change
+
+
+
+        if iscollision(enemyX[i], bulletx,bulletY):
+            score_value ==1
+            bulletY=player_start_y
+            bullet_state="ready"
+
+            enemyX[i]=random.randint(0,Screen_width-enemy_width)
+            enemyY[i]=random.randint(enemy_start_y_min,enemy_start_y_max)
+
+
+        enemy(enemyX[i],enemyY[i],i)
+
+
+    if bulletY <= 0:
+        bulletY=player_start_y
+        bullet_state="ready"
+    elif bullet_state=="shoot":
+        firebullet(bulletx,bulletY)
+        bulletY-= bulletY_change
+
+    player(playerX,playerY)
+    show_score(textX,textY)
+
+    pygame.display.update()
+
+    clock.tick(300)
+
+
 
 
 
