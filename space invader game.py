@@ -112,8 +112,8 @@ def enemy(x,y,i):
     screen.blit(enemyImg[i],(x,y))
 
 def firebullet(x,y):
-    global bullet_state
-    bullet_state="fire"
+    global bulletstate
+    bulletstate="fire"
     screen.blit(bulletimg,(x+16,y+10))
 
 def iscollision(enemyX,enemyY,bulletX,bulletY):
@@ -136,7 +136,7 @@ while running:
             if event.key == pygame.K_RIGHT:
                 playerX_change= 5
 
-            if event.key == pygame.K_SPACE and bullet_state=='ready':
+            if event.key == pygame.K_SPACE and bulletstate=='ready':
                 bulletx=playerX
                 bulletY=player_start_y
                 firebullet(bulletx,bulletY)
@@ -157,7 +157,7 @@ while running:
         enemyX[i] += enemyX_change[i]
 
         if enemyX[i] <= 0 or enemyX[i] >= Screen_width-enemy_width:
-            enemyX_change *= -1
+            enemyX_change[i] *= -1
             enemyY[i] += enemyY_change[i]
 
 
